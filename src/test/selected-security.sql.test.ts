@@ -62,6 +62,20 @@ describe('SQL selecionado: proteções de acesso propostas', () => {
     await as(manager);
     expect(await rows(`select public.cm_preview('2026-10-01',null) as preview`)).toHaveLength(1);
   });
+  it('vendas, calculadora e simulação exigem acesso vigente e seguem abertas ao vendedor aprovado', async () => {
+    await as(seller);
+    expect(await rows(`select public.cm_sales_list(null,'2026-10-01',false) r`)).toHaveLength(1);
+    expect(await rows(`select public.cm_calc('2026-10-01',null) r`)).toHaveLength(1);
+    expect(await rows(`select public.cm_calc_sim('2026-10-01',null,'{}') r`)).toHaveLength(1);
+    await as(manager);
+    expect(await rows(`select public.cm_sales_list(null,'2026-10-01',true) r`)).toHaveLength(1);
+    await db.exec(`reset role; update public.area_access set status='denied' where user_id='${seller}';`);
+    await as(seller);
+    await expect(db.query(`select public.cm_sales_list(null,'2026-10-01',false)`)).rejects.toThrow(/sem acesso/);
+    await expect(db.query(`select public.cm_calc('2026-10-01',null)`)).rejects.toThrow(/sem acesso/);
+    await expect(db.query(`select public.cm_calc_sim('2026-10-01',null,'{}')`)).rejects.toThrow(/sem acesso/);
+    await db.exec(`reset role; update public.area_access set status='approved' where user_id='${seller}';`);
+  });
   it('gestor inativo perde a leitura da equipe mesmo mantendo papel e acesso aprovado', async () => {
     await as(manager);
     expect(await rows('select id from public.cm_sales')).toHaveLength(1);
