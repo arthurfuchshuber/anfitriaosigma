@@ -24,6 +24,8 @@ Antes de criar ou alterar qualquer tela, componente ou estilo, leia **`PLAYBOOK-
 9. **Funções SECURITY DEFINER**: toda função nova `security definer` nasce SEM acesso (`revoke execute ... from public, anon, authenticated`) e só ganha `grant execute ... to authenticated` se for uma RPC chamada pelo front ou helper de policy RLS — e então precisa validar quem chama (`is_manager()`, `cm_assert_*`, `auth.uid()`). Helper interno nunca fica exposto em `/rest/v1/rpc` (já vazou CPF/PIX e permitiu regravar pagamentos de outros). Atualize a lista em `supabase/migrations/20261126000002_revoga_rpcs_internas.sql` e o teste "auditoria v11". `anon` não tem nenhum privilégio no schema `public`.
 
 
+10. **Operational safety**: Map impacts and test legitimate workflows before security/technical changes. Ask explicit permission BEFORE changes that may disrupt operations, including cleaning completion. Never claim zero impact without evidence or apply DDL automatically. This prevents operational regressions.
+
 ## Área Comercial (Comercial v2)
 Sistema reconstruído a partir de mockups aprovados em 08/10/2026. **Fonte de regras: `docs/comercial/DECISOES.md` (decisões 1–44)**; as regras do sistema antigo seguem em `docs/regras-comercial-anterior/REGRAS.md` só como histórico.
 - **Banco** (`supabase/migrations/20261008000001_comercial_v2.sql`): todas as regras vivem em funções `cm_*` (security definer); tabelas `cm_*` só com policy de SELECT, escrita somente via RPC. Relógio de teste via GUCs `cm.today`/`cm.now`. Testes SQL: `src/test/comercial.sql.test.ts` (PGlite).

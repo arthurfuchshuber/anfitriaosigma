@@ -1,3 +1,5 @@
 - [x] Corrigir e testar abertura de comprovantes sem links portadores e nomes do histórico sem e-mail; log-event publicado.
-- [ ] Aplicar seis correções de acesso (inclui listagem das fotos de perfil) no Lovable Cloud — aguarda execução do SQL pelo usuário.
+- [x] Retirar o bloco de avatares da proposta SQL e registrar a diretriz de autorização prévia para risco operacional.
+- [ ] Aplicar cinco correções de acesso no Lovable Cloud — aguarda validação de impacto operacional e execução do SQL pelo usuário.
+- [ ] Auditar a listagem de avatares sem prejudicar usos legítimos — alteração retirada da proposta por decisão do usuário; apontamento permanece aberto.
 - [ ] Resolver seis apontamentos financeiros — aguarda autorização para mudar regras comerciais aprovadas.

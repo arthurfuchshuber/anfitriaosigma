@@ -80,10 +80,7 @@ GRANT EXECUTE ON FUNCTION public.is_manager(), public.is_admin(), public.has_are
   public.check_duplicate(text,numeric,date), public.cm_preview(date,jsonb), public.cm_products_options()
   TO authenticated, service_role;
 
--- Fotos de perfil: o bucket continua público (as fotos abrem pelo link direto, que não
--- depende desta regra). A regra antiga deixava qualquer pessoa LISTAR todos os arquivos;
--- agora cada colaborador só enxerga a própria pasta, o suficiente para trocar a foto.
-DROP POLICY IF EXISTS "avatars_read" ON storage.objects;
-CREATE POLICY "avatars_read" ON storage.objects FOR SELECT TO authenticated
-  USING (bucket_id = 'avatars' AND (storage.foldername(name))[1] = (select auth.uid())::text);
+-- Avatares: nenhuma alteração de policy neste script, por decisão do usuário.
+-- O apontamento permanece pendente de auditoria operacional; não foi corrigido
+-- nem classificado como falso positivo. Não alterar a visibilidade do bucket aqui.
 COMMIT;
