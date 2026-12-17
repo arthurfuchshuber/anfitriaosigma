@@ -25,6 +25,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           area: string
           decided_at?: string | null
@@ -70,6 +71,7 @@ export type Database = {
           location: string | null
           meta: Json | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -116,6 +118,7 @@ export type Database = {
           sale_id: string
           seller_id: string
         }
+        ComputedFields: never
         Insert: {
           bonus_antes?: number | null
           bonus_depois?: number | null
@@ -171,6 +174,7 @@ export type Database = {
           liquido: number | null
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           bruto: number
           id?: string
@@ -198,19 +202,20 @@ export type Database = {
       cm_drafts: {
         Row: {
           month: string
-          rules: Json
+          rules: NonNullable<Json>
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           month: string
-          rules: Json
+          rules: NonNullable<Json>
           updated_at?: string
           updated_by?: string | null
         }
         Update: {
           month?: string
-          rules?: Json
+          rules?: NonNullable<Json>
           updated_at?: string
           updated_by?: string | null
         }
@@ -224,6 +229,7 @@ export type Database = {
           peso: number
           sort: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           linha: string
@@ -244,17 +250,18 @@ export type Database = {
         Row: {
           frozen_at: string
           month: string
-          rows: Json
+          rows: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           frozen_at?: string
           month: string
-          rows: Json
+          rows: NonNullable<Json>
         }
         Update: {
           frozen_at?: string
           month?: string
-          rows?: Json
+          rows?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -263,21 +270,22 @@ export type Database = {
           month: string
           published_at: string
           published_by: string | null
-          rules: Json
+          rules: NonNullable<Json>
           unlocked: boolean
         }
+        ComputedFields: never
         Insert: {
           month: string
           published_at?: string
           published_by?: string | null
-          rules: Json
+          rules: NonNullable<Json>
           unlocked?: boolean
         }
         Update: {
           month?: string
           published_at?: string
           published_by?: string | null
-          rules?: Json
+          rules?: NonNullable<Json>
           unlocked?: boolean
         }
         Relationships: []
@@ -290,6 +298,7 @@ export type Database = {
           product_id: string
           taxa: number
         }
+        ComputedFields: never
         Insert: {
           forma: string
           max_parcelas?: number
@@ -326,6 +335,7 @@ export type Database = {
           periodo_min: number
           sort: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -370,6 +380,7 @@ export type Database = {
           sale_id: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           bruto: number
           first_date: string
@@ -424,6 +435,7 @@ export type Database = {
           status: string
           validada_em: string | null
         }
+        ComputedFields: never
         Insert: {
           cancel_reason?: string | null
           cancelavel_ate?: string | null
@@ -500,6 +512,7 @@ export type Database = {
           old_value: string | null
           seller_id: string
         }
+        ComputedFields: never
         Insert: {
           at?: string
           by_user?: string | null
@@ -540,7 +553,9 @@ export type Database = {
           seniority_id: string
           start_date: string
           user_id: string | null
+          cm_eff_start: string | null
         }
+        ComputedFields: "cm_eff_start"
         Insert: {
           active?: boolean
           created_at?: string
@@ -583,6 +598,7 @@ export type Database = {
           sort: number
           weight: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -609,6 +625,7 @@ export type Database = {
           requested_by: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           decided_at?: string | null
           decided_by?: string | null
@@ -632,7 +649,7 @@ export type Database = {
       company_info: {
         Row: {
           account: string | null
-          addr: Json
+          addr: NonNullable<Json>
           address: string | null
           agency: string | null
           bank: string | null
@@ -652,9 +669,10 @@ export type Database = {
           tax_regime: string | null
           trade_name: string | null
         }
+        ComputedFields: never
         Insert: {
           account?: string | null
-          addr?: Json
+          addr?: NonNullable<Json>
           address?: string | null
           agency?: string | null
           bank?: string | null
@@ -676,7 +694,7 @@ export type Database = {
         }
         Update: {
           account?: string | null
-          addr?: Json
+          addr?: NonNullable<Json>
           address?: string | null
           agency?: string | null
           bank?: string | null
@@ -704,6 +722,7 @@ export type Database = {
           confirmed_by: string | null
           month: string
         }
+        ComputedFields: never
         Insert: {
           confirmed_at?: string
           confirmed_by?: string | null
@@ -721,6 +740,7 @@ export type Database = {
           day: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           day: string
           name: string
@@ -746,6 +766,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           approved_by?: string | null
@@ -786,6 +807,7 @@ export type Database = {
           scale: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -811,19 +833,20 @@ export type Database = {
           closed_at: string
           closed_by: string | null
           month: string
-          rows: Json
+          rows: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string
           closed_by?: string | null
           month: string
-          rows: Json
+          rows: NonNullable<Json>
         }
         Update: {
           closed_at?: string
           closed_by?: string | null
           month?: string
-          rows?: Json
+          rows?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -837,6 +860,7 @@ export type Database = {
           scale: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           goal: number
           month: string
@@ -864,6 +888,7 @@ export type Database = {
           set_by: string | null
           value: number
         }
+        ComputedFields: never
         Insert: {
           month: string
           set_at?: string
@@ -889,6 +914,7 @@ export type Database = {
           title: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -917,6 +943,7 @@ export type Database = {
           valid_from: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           key: string
           valid_from?: string
@@ -938,6 +965,7 @@ export type Database = {
           product_id: string
           valid_from: string
         }
+        ComputedFields: never
         Insert: {
           caixa_pct?: number
           id?: string
@@ -973,6 +1001,7 @@ export type Database = {
           recurring: boolean
           sort: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1010,6 +1039,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account?: string | null
           agency?: string | null
@@ -1051,12 +1081,12 @@ export type Database = {
       profiles: {
         Row: {
           active: boolean
-          address: Json
+          address: NonNullable<Json>
           avatar_url: string | null
           birth_date: string | null
           created_at: string
           email: string
-          emergency_address: Json
+          emergency_address: NonNullable<Json>
           emergency_name: string | null
           emergency_phone: string | null
           emergency_relation: string | null
@@ -1075,14 +1105,15 @@ export type Database = {
           start_date: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
-          address?: Json
+          address?: NonNullable<Json>
           avatar_url?: string | null
           birth_date?: string | null
           created_at?: string
           email: string
-          emergency_address?: Json
+          emergency_address?: NonNullable<Json>
           emergency_name?: string | null
           emergency_phone?: string | null
           emergency_relation?: string | null
@@ -1103,12 +1134,12 @@ export type Database = {
         }
         Update: {
           active?: boolean
-          address?: Json
+          address?: NonNullable<Json>
           avatar_url?: string | null
           birth_date?: string | null
           created_at?: string
           email?: string
-          emergency_address?: Json
+          emergency_address?: NonNullable<Json>
           emergency_name?: string | null
           emergency_phone?: string | null
           emergency_relation?: string | null
@@ -1148,6 +1179,7 @@ export type Database = {
           since: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           doc_type?: string | null
           grp: string
@@ -1177,6 +1209,7 @@ export type Database = {
           user_id: string
           valid_from: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           id?: string
@@ -1200,6 +1233,7 @@ export type Database = {
           sale_id: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           product_id: string
@@ -1254,6 +1288,7 @@ export type Database = {
           total_value: number
           validated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           cancel_reason?: string | null
           cancelled_at?: string | null
@@ -1309,6 +1344,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           role?: Database["public"]["Enums"]["app_role"]
           user_id: string
@@ -1324,7 +1360,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      actor_name: { Args: never; Returns: string }
+      actor_name: { Args: Record<PropertyKey, never>; Returns: string }
       attach_invoice: {
         Args: { p_month: string; p_path: string }
         Returns: undefined
@@ -1343,7 +1379,10 @@ export type Database = {
         Args: { p_month: string; p_scenario: string }
         Returns: undefined
       }
-      cm_assert_manager: { Args: never; Returns: undefined }
+      cm_assert_manager: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       cm_assert_sale_access: { Args: { p_seller: string }; Returns: undefined }
       cm_calc: { Args: { p_month?: string; p_seller?: string }; Returns: Json }
       cm_calc_sim: {
@@ -1378,7 +1417,12 @@ export type Database = {
         Returns: undefined
       }
       cm_eff_start: {
-        Args: { s: Database["public"]["Tables"]["cm_sellers"]["Row"] }
+        Args: {
+          s: Omit<
+            Database["public"]["Tables"]["cm_sellers"]["Row"],
+            Database["public"]["Tables"]["cm_sellers"]["ComputedFields"]
+          >
+        }
         Returns: string
       }
       cm_fator: {
@@ -1394,7 +1438,10 @@ export type Database = {
         Args: {
           m: string
           rules: Json
-          s: Database["public"]["Tables"]["cm_sellers"]["Row"]
+          s: Omit<
+            Database["public"]["Tables"]["cm_sellers"]["Row"],
+            Database["public"]["Tables"]["cm_sellers"]["ComputedFields"]
+          >
         }
         Returns: number
       }
@@ -1402,29 +1449,33 @@ export type Database = {
       cm_house_month: {
         Args: {
           m: string
-          s: Database["public"]["Tables"]["cm_sellers"]["Row"]
+          s: Omit<
+            Database["public"]["Tables"]["cm_sellers"]["Row"],
+            Database["public"]["Tables"]["cm_sellers"]["ComputedFields"]
+          >
         }
         Returns: number
       }
-      cm_hub: { Args: never; Returns: Json }
+      cm_hub: { Args: Record<PropertyKey, never>; Returns: Json }
       cm_lock_day: { Args: { m: string }; Returns: string }
       cm_locked: { Args: { m: string }; Returns: boolean }
-      cm_me: { Args: never; Returns: Json }
+      cm_me: { Args: Record<PropertyKey, never>; Returns: Json }
       cm_month_status: { Args: { m: string }; Returns: string }
-      cm_months_list: { Args: never; Returns: Json }
-      cm_my_seller: { Args: never; Returns: string }
-      cm_now: { Args: never; Returns: string }
+      cm_months_list: { Args: Record<PropertyKey, never>; Returns: Json }
+      cm_my_seller: { Args: Record<PropertyKey, never>; Returns: string }
+      cm_now: { Args: Record<PropertyKey, never>; Returns: string }
       cm_pay_taxa: {
         Args: { p_forma: string; p_product: string }
         Returns: number
       }
       cm_payment_points: { Args: { p_pay: string }; Returns: Json }
+      cm_people_list: { Args: Record<PropertyKey, never>; Returns: Json }
       cm_preview: { Args: { p_month: string; p_rules: Json }; Returns: Json }
       cm_product_get: { Args: { p_id: string }; Returns: Json }
       cm_product_preview: { Args: { p: Json }; Returns: Json }
       cm_product_save: { Args: { p: Json }; Returns: string }
-      cm_products_list: { Args: never; Returns: Json }
-      cm_products_options: { Args: never; Returns: Json }
+      cm_products_list: { Args: Record<PropertyKey, never>; Returns: Json }
+      cm_products_options: { Args: Record<PropertyKey, never>; Returns: Json }
       cm_projecao: {
         Args: { p_months: string[]; p_rules?: Json }
         Returns: Json
@@ -1434,10 +1485,10 @@ export type Database = {
       cm_refresh_sale: { Args: { p_sale: string }; Returns: undefined }
       cm_register_sale: { Args: { p: Json }; Returns: string }
       cm_request_unlock: { Args: { p_month: string }; Returns: undefined }
-      cm_role: { Args: never; Returns: string }
+      cm_role: { Args: Record<PropertyKey, never>; Returns: string }
       cm_rules: { Args: { m: string }; Returns: Json }
       cm_rules_get: { Args: { p_months: string[] }; Returns: Json }
-      cm_run_daily: { Args: never; Returns: undefined }
+      cm_run_daily: { Args: Record<PropertyKey, never>; Returns: undefined }
       cm_sale_get: { Args: { p_sale: string }; Returns: Json }
       cm_sale_points: { Args: { p_sale: string }; Returns: Json }
       cm_sale_preview: { Args: { p: Json }; Returns: Json }
@@ -1455,13 +1506,16 @@ export type Database = {
         }
         Returns: undefined
       }
-      cm_seed_rules: { Args: never; Returns: Json }
+      cm_seed_rules: { Args: Record<PropertyKey, never>; Returns: Json }
       cm_seller_get: { Args: { p_id: string }; Returns: Json }
       cm_seller_history: { Args: { p_id: string }; Returns: Json }
       cm_seller_in_month: {
         Args: {
           m: string
-          s: Database["public"]["Tables"]["cm_sellers"]["Row"]
+          s: Omit<
+            Database["public"]["Tables"]["cm_sellers"]["Row"],
+            Database["public"]["Tables"]["cm_sellers"]["ComputedFields"]
+          >
         }
         Returns: boolean
       }
@@ -1469,7 +1523,10 @@ export type Database = {
       cm_seller_salary: {
         Args: {
           rules: Json
-          s: Database["public"]["Tables"]["cm_sellers"]["Row"]
+          s: Omit<
+            Database["public"]["Tables"]["cm_sellers"]["Row"],
+            Database["public"]["Tables"]["cm_sellers"]["ComputedFields"]
+          >
         }
         Returns: number
       }
@@ -1477,7 +1534,10 @@ export type Database = {
       cm_seller_weight: {
         Args: {
           rules: Json
-          s: Database["public"]["Tables"]["cm_sellers"]["Row"]
+          s: Omit<
+            Database["public"]["Tables"]["cm_sellers"]["Row"],
+            Database["public"]["Tables"]["cm_sellers"]["ComputedFields"]
+          >
         }
         Returns: number
       }
@@ -1485,7 +1545,7 @@ export type Database = {
       cm_sugestao: { Args: { p_month?: string }; Returns: Json }
       cm_sugestao_pct: { Args: { m: string }; Returns: Json }
       cm_team_confirmed: { Args: { m: string }; Returns: number }
-      cm_today: { Args: never; Returns: string }
+      cm_today: { Args: Record<PropertyKey, never>; Returns: string }
       cm_update_sale: { Args: { p: Json; p_sale: string }; Returns: undefined }
       cm_validate_rules: { Args: { r: Json }; Returns: undefined }
       compute_month: {
@@ -1548,8 +1608,8 @@ export type Database = {
       }
       has_area: { Args: { a: string }; Returns: boolean }
       individual_goal: { Args: { m: string; uid: string }; Returns: number }
-      is_admin: { Args: never; Returns: boolean }
-      is_manager: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_manager: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_ramped: { Args: { m: string; uid: string }; Returns: boolean }
       item_caixa_pct: { Args: { d: string; pid: string }; Returns: number }
       item_weight: { Args: { d: string; pid: string }; Returns: number }
@@ -1564,7 +1624,10 @@ export type Database = {
       }
       mask_text: { Args: { keep?: number; v: string }; Returns: string }
       meta_scale: { Args: { m: string; uid: string }; Returns: number }
-      missing_company_fields: { Args: never; Returns: string[] }
+      missing_company_fields: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       missing_user_fields: { Args: { p_user?: string }; Returns: string[] }
       month_end: { Args: { d: string }; Returns: string }
       month_start: { Args: { d: string }; Returns: string }
@@ -1586,7 +1649,7 @@ export type Database = {
           validated: number
         }[]
       }
-      my_pending: { Args: never; Returns: Json }
+      my_pending: { Args: Record<PropertyKey, never>; Returns: Json }
       notify: {
         Args: {
           p_body: string
@@ -1599,7 +1662,7 @@ export type Database = {
       }
       param: { Args: { d?: string; k: string }; Returns: number }
       pending_people: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string
           full_name: string
@@ -1625,7 +1688,7 @@ export type Database = {
       remind_pending: { Args: { p_user: string }; Returns: number }
       request_access: { Args: { p_area: string }; Returns: string }
       required_field_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           doc_type: string
           filled_pct: number
@@ -1638,7 +1701,7 @@ export type Database = {
           sort: number
         }[]
       }
-      run_validation: { Args: never; Returns: number }
+      run_validation: { Args: Record<PropertyKey, never>; Returns: number }
       salary_at: { Args: { m: string; uid: string }; Returns: number }
       seller_caixa: { Args: { m: string; uid: string }; Returns: number }
       seller_points: {
