@@ -37,18 +37,33 @@ import { MFinalCta } from "@/components/sigma/mobile/MFinalCta";
 import { MFooter } from "@/components/sigma/mobile/MFooter";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { css } from "@/lib/css";
+import { LandingDesktop } from "@/components/sigma/desktop/LandingDesktop";
 
 const Index = () => {
   const mobile = useMediaQuery("(max-width: 767px)");
-  return (
-  <div className="sg min-h-screen">
+  const head = (
     <Helmet>
       <title>Anfitrião Sigma — Maximize a receita do seu imóvel</title>
-      <meta name="description" content="Gestão completa e mentoria premium para anfitriões. Transforme seu imóvel em uma máquina de renda com a Anfitrião Sigma. Análise gratuita." />
-      <meta name="theme-color" content="#d700a6" />
+      <meta name="description" content="Gestão completa de imóveis de hospedagem em Foz do Iguaçu, com precificação dinâmica e padrão hoteleiro. Análise gratuita." />
+      <meta name="theme-color" content="#431171" />
       <link rel="canonical" href="https://anfitriaosigma.com.br/" />
       <meta property="og:url" content="https://anfitriaosigma.com.br/" />
     </Helmet>
+  );
+
+  // Desktop: landing nova (mockup aprovado). Mobile: composição anterior até o mockup mobile ser aprovado.
+  if (!mobile) {
+    return (
+      <>
+        {head}
+        <LandingDesktop />
+      </>
+    );
+  }
+
+  return (
+  <div className="sg min-h-screen">
+    {head}
 
     <Navbar />
     {mobile ? (

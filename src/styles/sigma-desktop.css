@@ -1,0 +1,82 @@
+/* ============================================================
+   Landing desktop (mockup aprovado em 17/12/2026)
+   Escopo .sgd: sobrepõe só o que mudou em relação ao sigma.css.
+   ============================================================ */
+
+.sg.sgd .gt { background-image: linear-gradient(115deg, #431171 0%, #7B4DAB 55%, #A68CC4 100%); }
+.sg.sgd .gtl { background-image: linear-gradient(115deg, #5A2394 0%, #2A0A47 100%); }
+.sg.sgd .navlink:hover { color: #431171; }
+.sg.sgd .btn:hover { box-shadow: 0 22px 44px -18px rgba(67,17,113,.6); }
+.sg.sgd .lift:hover { box-shadow: 0 40px 80px -36px rgba(67,17,113,.4); border-color: #d2c5e3; }
+
+/* ---------- Cabeçalho fixo ---------- */
+.sgd-header {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 50;
+  top: 18px; width: min(1320px, calc(100% - 24px));
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px 12px 10px 20px; border-radius: 999px; overflow: hidden;
+  background: rgba(255,255,255,.72);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgba(67,17,113,.1);
+  box-shadow: 0 20px 50px -28px rgba(67,17,113,.35);
+  transition: top .45s cubic-bezier(.2,.8,.2,1), width .45s cubic-bezier(.2,.8,.2,1), padding .45s cubic-bezier(.2,.8,.2,1),
+    background .45s, box-shadow .45s, border-color .45s;
+}
+.sgd-header.is-scrolled {
+  top: 10px; width: min(1180px, calc(100% - 24px));
+  padding: 7px 8px 7px 16px;
+  background: rgba(255,255,255,.9);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7); backdrop-filter: blur(26px) saturate(1.7);
+  border-color: rgba(67,17,113,.16);
+  box-shadow: 0 26px 60px -30px rgba(67,17,113,.5);
+}
+/* linha de progresso da leitura, na base da pílula */
+.sgd-header .sgd-progress {
+  position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+  transform-origin: left; transform: scaleX(var(--p, 0));
+  background: linear-gradient(90deg, #A68CC4, #431171);
+  opacity: 0; transition: opacity .45s;
+}
+.sgd-header.is-scrolled .sgd-progress { opacity: 1; }
+
+/* ---------- Efeitos ---------- */
+@keyframes fxDraw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes fxFade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes fxGrowY { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+@keyframes fxGrowX { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes fxLight {
+  0% { border-color: #d2c5e3; box-shadow: 0 0 0 0 rgba(67,17,113,0) }
+  50% { border-color: #431171; box-shadow: 0 0 0 8px rgba(67,17,113,.10) }
+  100% { border-color: #431171; box-shadow: 0 0 0 4px rgba(67,17,113,.06) }
+}
+@keyframes fxPop { 0% { transform: scale(.6); opacity: 0 } 70% { transform: scale(1.08); opacity: 1 } 100% { transform: scale(1) } }
+@keyframes fxMist { 0%,100% { transform: translate3d(0,0,0) scale(1); opacity: .75 } 50% { transform: translate3d(-30px,18px,0) scale(1.06); opacity: 1 } }
+@keyframes sgdPanel { from { opacity: 0; transform: translateY(14px) scale(.98) } to { opacity: 1; transform: none } }
+
+.sgd .fx-line { stroke-dasharray: 1; stroke-dashoffset: 0; animation: fxDraw 2.2s cubic-bezier(.4,0,.2,1) .3s both; }
+.sgd .fx-area { animation: fxFade 1.4s ease 1.4s both; }
+.sgd .fx-bars > div { transform-origin: bottom; animation: fxGrowY .9s cubic-bezier(.2,.8,.2,1) both; }
+.sgd .fx-bars > div:nth-child(1) { animation-delay: .1s } .sgd .fx-bars > div:nth-child(2) { animation-delay: .2s }
+.sgd .fx-bars > div:nth-child(3) { animation-delay: .3s } .sgd .fx-bars > div:nth-child(4) { animation-delay: .4s }
+.sgd .fx-bars > div:nth-child(7) { animation-delay: .5s } .sgd .fx-bars > div:nth-child(5) { animation-delay: .85s }
+.sgd .fx-bars > div:nth-child(6) { animation-delay: 1.05s }
+.sgd .fx-conn { transform-origin: left; animation: fxGrowX 1.8s cubic-bezier(.4,0,.2,1) .2s both; }
+.sgd .fx-step { animation: fxLight .9s ease both; }
+.sgd .fx-s1 { animation-delay: .2s } .sgd .fx-s2 { animation-delay: 1s } .sgd .fx-s3 { animation-delay: 1.8s }
+.sgd .fx-pop { display: inline-block; animation: fxPop .6s cubic-bezier(.2,.8,.2,1) 1.2s both; }
+.sgd .fx-mist { animation: fxMist 14s ease-in-out infinite; }
+
+/* Os efeitos ficam parados até a seção entrar na tela (classe fx-on, via IntersectionObserver). */
+.sgd section:not(.fx-on) :is(.fx-line, .fx-area, .fx-bars > div, .fx-conn, .fx-step, .fx-pop) { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sgd [class*="fx-"], .sgd .fx-bars > div { animation: none !important; }
+}
+
+/* ---------- Janela de contato ---------- */
+.sgd-panel { animation: sgdPanel .35s cubic-bezier(.2,.8,.2,1) both; }
+.sgd-field:focus-within { border-color: #431171 !important; box-shadow: 0 0 0 3px rgba(67,17,113,.08); }
+.sgd-sugg button:hover { background: #f7f3fb; }
+.sgd-field input { all: unset; flex: 1; min-width: 0; color: #120a1c; font: inherit; }
+.sgd-field input::placeholder { color: #a79fb5; opacity: 1; }
+.sgd-field select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }

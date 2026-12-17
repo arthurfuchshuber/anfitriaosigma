@@ -8,6 +8,7 @@ Antes de criar ou alterar qualquer tela, componente ou estilo, leia **`PLAYBOOK-
 - Conteúdo editável em `src/data/*`.
 - Mudança de layout/visual: apresentar mockup e aguardar validação antes de implementar. Ao ajustar uma parte, mudar somente ela.
 - Desktop e mobile são composições separadas (`sigma/*` e `sigma/mobile/M*`); ajuste o componente da versão correspondente.
+- Landing desktop atual: `src/components/sigma/desktop/LandingDesktop.tsx` (transposição 1:1 do mockup aprovado no canvas; estilos em `src/styles/sigma-desktop.css`, conteúdo repetível em `src/data/landing.ts`). Botão de contato flutuante fixo no canto inferior direito, nunca arrastável.
 
 ## Regras permanentes (valem para TODO o ecossistema)
 
