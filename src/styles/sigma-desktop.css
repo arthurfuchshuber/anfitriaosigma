@@ -80,3 +80,10 @@
 .sgd-field input { all: unset; flex: 1; min-width: 0; color: #120a1c; font: inherit; }
 .sgd-field input::placeholder { color: #a79fb5; opacity: 1; }
 .sgd-field select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+/* Título giratório (Recursos) */
+.sgd .spin { display: inline-block; vertical-align: bottom; height: 1.16em; overflow: hidden; text-align: left; }
+.sgd .spin-in { display: flex; flex-direction: column; animation: spinUp 7.5s cubic-bezier(.7,0,.2,1) infinite; }
+.sgd .spin-in > span { display: block; height: 1.16em; line-height: 1.16em; white-space: nowrap; padding-bottom: .04em; }
+@keyframes spinUp { 0%,27% { transform: translateY(0) } 33%,60% { transform: translateY(-1.16em) } 66%,93% { transform: translateY(-2.32em) } 100% { transform: translateY(-3.48em) } }
+@media (prefers-reduced-motion: reduce) { .sgd .spin-in { animation: none; } }

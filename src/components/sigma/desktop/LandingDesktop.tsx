@@ -162,7 +162,7 @@ export const LandingDesktop = () => {
       </div>
       </div>
       </section>
-      <section id="transformacao" style={css("position: relative; padding: 127px 32px 80px; background: linear-gradient(rgb(255, 255, 255) 0%, rgb(250, 248, 252) 18%, rgb(247, 243, 251) 50%, rgb(250, 248, 252) 82%, rgb(255, 255, 255) 100%)")}>
+      <section id="transformacao" style={css("position: relative; padding: 127px 32px 32px; background: linear-gradient(rgb(255, 255, 255) 0%, rgb(250, 248, 252) 18%, rgb(247, 243, 251) 50%, rgb(250, 248, 252) 82%, rgb(255, 255, 255) 100%)")}>
       <div style={css("max-width: 1240px; margin: 0 auto")}>
       <div style={css("text-align: center")}>
       <h2 className="hd" style={css("margin: 0px; font-weight: 600; font-size: 58px; line-height: 1.04; letter-spacing: -0.045em")}><span className="gt">Quanto o aluguel fixo te rende por mês?</span></h2>
@@ -207,9 +207,9 @@ export const LandingDesktop = () => {
       </div>
       </div>
       </section>
-      <section id="como-funciona" style={css("position: relative; padding: 87px 32px 60px")}>
+      <section id="como-funciona" style={css("position: relative; padding: 16px 32px 60px")}>
       <div style={css("max-width: 1240px; margin: 0 auto")}>
-      <div style={css("position: relative; margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 24px")}>
+      <div style={css("position: relative; margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 24px")}>
       <div className="fx-conn" style={css("position: absolute; left: 16%; right: 16%; top: 61px; height: 2px; background: linear-gradient(90deg,#d9cfe6,#431171,#d9cfe6)")}></div>
       <div className="lift" style={css("position: relative; background: rgba(255,255,255,.9); border: 1px solid #e7e2ee; border-radius: 28px; padding: 30px 32px 34px")}>
       <div className="hd fx-step fx-s1" style={css("width: 62px; height: 62px; border-radius: 50%; background: #fff; border: 1px solid #d2c5e3; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 18px; color: #431171")}>01</div>
@@ -231,10 +231,13 @@ export const LandingDesktop = () => {
       </section>
       <section id="recursos" style={css("position: relative; padding: 100px 32px 57px; background: linear-gradient(rgb(255, 255, 255) 0%, rgb(250, 248, 252) 10%, rgb(247, 243, 251) 50%, rgb(250, 248, 252) 90%, rgb(255, 255, 255) 100%)")}>
       <div style={css("max-width: 1240px; margin: 0 auto")}>
-      <div style={css("margin-top: 0px; display: flex; flex-direction: column; gap: 28px")}>
+      <div style={css("text-align: center")}>
+      <h2 className="hd" style={css("margin: 0px; font-weight: 600; font-size: 58px; line-height: 1.16; letter-spacing: -0.045em; white-space: nowrap")}>Com o Sigma, você tem&nbsp;<span className="spin"><span className="spin-in"><span className="gt">tarifa inteligente.</span><span className="gt">zero preocupação.</span><span className="gt">dinheiro na conta.</span><span className="gt">tarifa inteligente.</span></span></span></h2>
+      </div>
+      <div style={css("margin-top: 56px; display: flex; flex-direction: column; gap: 28px")}>
       <div style={css("display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: center; background: #fff; border: 1px solid #e7e2ee; border-radius: 36px; padding: 48px")}>
       <div>
-      <h3 className="hd" style={css("margin-top: 0px; font-weight: 600; font-size: 34px; line-height: 1.12; letter-spacing: -0.05em; white-space: nowrap")}>Com o Sigma, a tarifa é inteligente.</h3>
+      <h3 className="hd" style={css("margin-top: 0px; font-weight: 600; font-size: 34px; line-height: 1.12; letter-spacing: -0.05em; white-space: nowrap")}>A tarifa das diárias é inteligente!</h3>
       <p style={css("margin-top: 14px; font-size: 17px; color: #5f5870")}>Precificação dinâmica baseada em demanda e sazonalidade.</p>
       <div style={css("margin-top: 22px; display: flex; flex-direction: column")}>
       <div style={css("display: flex; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid #ece8f2; font-size: 16px")}><span style={css("width: 6px; height: 6px; border-radius: 50%; background: #431171")}></span>Fotos profissionais e anúncios</div>
@@ -270,7 +273,7 @@ export const LandingDesktop = () => {
       <div style={css("margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center")}><span style={css("font-size: 13px; font-weight: 600; color: #431171; background: #fff; border: 1px solid #d9cfe6; padding: 7px 14px; border-radius: 999px")}>Atendimento 24/7</span><span style={css("font-size: 13px; font-weight: 600; color: #431171; background: #fff; border: 1px solid #d9cfe6; padding: 7px 14px; border-radius: 999px")}>Check-in e limpeza</span><span style={css("font-size: 13px; font-weight: 600; color: #431171; background: #fff; border: 1px solid #d9cfe6; padding: 7px 14px; border-radius: 999px")}>Relatório mensal</span></div>
       </div>
       <div>
-      <h3 className="hd" style={css("margin-top: 0px; font-weight: 600; font-size: 34px; line-height: 1.12; letter-spacing: -0.05em; white-space: nowrap")}>E se não precisasse resolver nada?</h3>
+      <h3 className="hd" style={css("margin-top: 0px; font-weight: 600; font-size: 34px; line-height: 1.12; letter-spacing: -0.05em; white-space: nowrap")}>Você não precisa resolver nada!</h3>
       <p style={css("margin-top: 14px; font-size: 17px; color: #5f5870")}>Tratamos cada imóvel como nosso patrimônio. Limpeza, manutenção e reposição sempre em dia, para que ele esteja impecável a cada hóspede e valorizado a cada mês.</p>
       <div style={css("margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px")}>
       <div><div className="hd" style={css("font-weight: 600; font-size: 17px")}>Limpeza constante</div><div style={css("margin-top: 4px; font-size: 14.5px; color: #5f5870")}>Enxoval em padrão hoteleiro após cada hospedagem.</div></div>
@@ -282,7 +285,7 @@ export const LandingDesktop = () => {
       </div>
       <div style={css("display: grid; grid-template-columns: minmax(0px, 620px) minmax(0px, 1fr); gap: 48px; align-items: center; background: rgb(255, 255, 255); border: 1px solid rgb(231, 226, 238); border-radius: 36px; padding: 48px")}>
       <div>
-      <h3 className="hd" style={css("margin-top: 0px; font-weight: 600; font-size: 34px; line-height: 1.12; letter-spacing: -0.04em")}>E se o dinheiro caísse direto na conta?</h3>
+      <h3 className="hd" style={css("margin-top: 0px; font-weight: 600; font-size: 34px; line-height: 1.12; letter-spacing: -0.04em")}>O dinheiro cairá direto em sua conta!</h3>
       <p style={css("margin-top: 14px; font-size: 17px; color: #5f5870")}>Hóspedes pagam antes de entrar: zero inadimplência e mais segurança para você. Relatórios financeiros detalhados em tempo real.</p>
       <div style={css("margin-top: 22px; display: flex; flex-direction: column")}>
       <div style={css("display: flex; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid #ece8f2; font-size: 16px")}><span style={css("width: 6px; height: 6px; border-radius: 50%; background: #431171")}></span>Você não responde mensagem</div>
@@ -308,7 +311,7 @@ export const LandingDesktop = () => {
       <section id="comparativo" style={css("position: relative; padding: 110px 32px 50px")}>
       <div style={css("max-width: 1240px; margin: 0 auto")}>
       <div style={css("text-align: center")}>
-      <h2 className="hd" style={css("margin: 0px; font-weight: 600; font-size: 58px; line-height: 1.04; letter-spacing: -0.045em")}>O que você deixa de ganhar&nbsp;<span className="gt">ao não contratar.</span></h2>
+      <h2 className="hd" style={css("margin: 0px; font-weight: 600; font-size: 58px; line-height: 1.04; letter-spacing: -0.045em")}>O que você deixa de ganhar&nbsp;<span className="gt">ao não contratar a gestão do Anfitrião Sigma?</span></h2>
       </div>
       <div style={css("margin-top: 56px; border: 1px solid #e7e2ee; border-radius: 30px; overflow: hidden; background: #fff; box-shadow: 0 40px 80px -56px rgba(67,17,113,.45)")}>
       <div style={css("display: grid; grid-template-columns: 1.1fr 1fr 1fr; background: #faf8fc; border-bottom: 1px solid #e7e2ee")}>
@@ -354,7 +357,7 @@ export const LandingDesktop = () => {
       </div>
       <div style={css("margin: 56px auto 0px; display: grid; grid-template-columns: 1fr; gap: 24px; align-items: stretch; max-width: 1040px")}>
       <div className="lift" style={css("position: relative; background: rgb(255, 255, 255); border: 1.5px solid rgb(67, 17, 113); border-radius: 36px; padding: 48px; display: grid; flex-direction: column; box-shadow: rgba(67, 17, 113, 0.6) 0px 50px 100px -56px; overflow: hidden; grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr); gap: 28px 56px; align-content: start; align-items: stretch")}>
-      <h3 className="hd" style={css("position: relative; margin-top: 0px; font-weight: 600; font-size: 34px; line-height: 1.1; letter-spacing: -0.045em; white-space: nowrap; grid-column: 1 / -1; margin-bottom: 12px")}>Você não faz nada. <span className="gt">Nós fazemos tudo.</span></h3>
+      <h3 className="hd" style={css("position: relative; margin-top: 0px; font-weight: 600; font-size: 34px; line-height: 1.1; letter-spacing: -0.045em; white-space: nowrap; grid-column: 1 / -1; margin-bottom: 12px")}>Você não faz nada. <br /><span className="gt">Nós fazemos tudo.</span></h3>
       <div style={css("grid-column: 1; grid-row: 2; display: flex; flex-direction: column")}><div style={css("position: relative; margin-top: 0px; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 18px 24px; border-radius: 18px; background: rgb(247, 243, 251); border: 1px solid rgb(236, 232, 242)")}><div className="hd" style={css("font-weight: 600; font-size: 26px; letter-spacing: -0.04em")}>Taxa sob performance</div><div style={css("margin-top: 4px; font-size: 14.5px; color: #5f5870")}>Só ganhamos quando você ganha. Valor apresentado na análise gratuita.</div></div><a className="btn" href="#cta" style={css("position: relative; margin-top: 20px; display: flex; align-items: center; justify-content: center; background: rgb(67, 17, 113); color: rgb(255, 255, 255); font-weight: 600; font-size: 17px; height: 58px; border-radius: 18px; box-shadow: rgba(67, 17, 113, 0.7) 0px 18px 40px -20px")}>Agendar análise gratuita</a></div>
       <div style={css("position: relative; margin-top: 0px; flex: 1 1 0%; grid-area: 2 / 2; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between")}>
       <div style={css("display: flex; align-items: center; gap: 12px; padding: 13px 0; border-top: 1px solid #ece8f2; font-size: 16px")}><span style={css("width: 20px; height: 20px; border-radius: 50%; background: #f2ecf8; color: #431171; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700")}>✓</span>Fotos profissionais e anúncios</div>
@@ -371,7 +374,7 @@ export const LandingDesktop = () => {
       <section id="faq" style={css("position: relative; padding: 110px 32px 100px; background: linear-gradient(180deg,#fff 0%,#faf8fc 20%,#faf8fc 80%,#fff 100%)")}>
       <div style={css("max-width: 1240px; margin: 0px auto; display: block; grid-template-columns: 380px 1fr; gap: 72px")}>
       <div style={css("text-align: center")}>
-      <h2 className="hd" style={css("margin: 0px; font-weight: 600; font-size: 50px; line-height: 1.06; letter-spacing: -0.045em; white-space: nowrap")}>Tudo que você precisa <span className="gt">saber.</span></h2>
+      <h2 className="hd" style={css("margin: 0px; font-weight: 600; font-size: 50px; line-height: 1.06; letter-spacing: -0.045em; white-space: nowrap")}>Tudo que você precisa <span className="gt">saber para sair da inércia.</span></h2>
       <a className="btn" href="#cta" style={css("margin-top: 24px; display: inline-flex; align-items: center; gap: 10px; color: #120a1c; font-weight: 600; font-size: 15.5px; padding: 13px 22px; border-radius: 999px; border: 1px solid #d2c5e3; background: #fff")}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#431171" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>Falar no WhatsApp</a>
       </div>
       <div style={css("background: rgb(255, 255, 255); border: 1px solid rgb(231, 226, 238); border-radius: 28px; padding: 6px 34px; max-width: 940px; margin: 48px auto 0px")}>
