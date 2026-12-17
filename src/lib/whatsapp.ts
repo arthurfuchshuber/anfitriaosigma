@@ -60,3 +60,45 @@ export function openWhatsAppLead(d: LeadData) {
   const text = encodeURIComponent(linhas.join("\n"));
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
 }
+
+/** Lead da janela de contato flutuante (landing desktop). */
+export type ContatoLead = {
+  nome: string;
+  whatsapp: string;
+  tipo: string;
+  quartos: string;
+  situacao: string;
+  endereco: string;
+};
+
+/** Monta a mensagem estruturada que chega no WhatsApp da empresa. */
+export function mensagemContato(d: ContatoLead): string {
+  return [
+    "Olá! Vim pelo site da Anfitrião Sigma e quero uma análise gratuita do meu imóvel.",
+    "",
+    `*Nome:* ${d.nome.trim()}`,
+    `*WhatsApp:* ${d.whatsapp.trim()}`,
+    `*Imóvel:* ${d.tipo} · ${d.quartos}`,
+    `*Endereço:* ${d.endereco.trim()}`,
+    `*Situação atual:* ${d.situacao}`,
+  ].join("\n");
+}
+
+export function openWhatsAppContato(d: ContatoLead) {
+  const text = encodeURIComponent(mensagemContato(d));
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
+}
+
+/** Lead do formulário da seção final (nome, endereço e disponibilidade). */
+export function openWhatsAppAnalise(d: { nome: string; endereco: string; inicio: string }) {
+  const text = encodeURIComponent(
+    [
+      "Olá! Quero a análise gratuita do meu imóvel.",
+      "",
+      `*Nome:* ${d.nome.trim()}`,
+      `*Endereço:* ${d.endereco.trim()}`,
+      `*Disponibilidade para início:* ${d.inicio}`,
+    ].join("\n"),
+  );
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
+}
