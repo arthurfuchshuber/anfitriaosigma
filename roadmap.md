@@ -1,3 +1,3 @@
 - [x] Corrigir e testar abertura de comprovantes sem links portadores e nomes do histórico sem e-mail; log-event publicado.
-- [ ] Aplicar cinco correções de acesso no Lovable Cloud — aguarda execução do SQL pelo usuário.
+- [ ] Aplicar seis correções de acesso (inclui listagem das fotos de perfil) no Lovable Cloud — aguarda execução do SQL pelo usuário.
 - [ ] Resolver seis apontamentos financeiros — aguarda autorização para mudar regras comerciais aprovadas.
