@@ -1,5 +1,5 @@
 - [x] Corrigir e testar abertura de comprovantes sem links portadores e nomes do histórico sem e-mail; log-event publicado.
 - [x] Retirar o bloco de avatares da proposta SQL e registrar a diretriz de autorização prévia para risco operacional.
-- [ ] Aplicar onze correções de acesso (inclui vendas, calculadora e simulação) no Lovable Cloud — aguarda validação de impacto operacional e execução do SQL pelo usuário.
-- [ ] Auditar a listagem de avatares sem prejudicar usos legítimos — alteração retirada da proposta por decisão do usuário; apontamento permanece aberto.
-- [ ] Resolver oito apontamentos financeiros — aguarda autorização para mudar regras comerciais aprovadas.
+- [x] Onze correções de acesso aplicadas pelo usuário e conferidas no banco.
+- [ ] Avatares e registro de vendas antigo: auditados; SQL em docs/security/selected-access-2.sql — aguarda execução pelo usuário (3 apontamentos).
+- [ ] Seis apontamentos financeiros (confirmação de pagamento pelo vendedor, decisão 36; salário do próprio admin, decisão 23) — aguardam decisão do usuário.
