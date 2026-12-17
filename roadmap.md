@@ -1,3 +1,3 @@
-- [x] Remapear cores da landing desktop/mobile e theme-color sem alterar estrutura.
-- [x] Aplicar faixas leves, textos, superfícies, cards e rodapés do mockup aprovado.
-- [x] Conferir cores restantes e aparência/interações desktop/mobile; listar arquivos alterados.
+- [x] Corrigir e testar abertura de comprovantes sem links portadores e nomes do histórico sem e-mail; log-event publicado.
+- [ ] Aplicar cinco correções de acesso no Lovable Cloud — aguarda execução do SQL pelo usuário.
+- [ ] Resolver seis apontamentos financeiros — aguarda autorização para mudar regras comerciais aprovadas.

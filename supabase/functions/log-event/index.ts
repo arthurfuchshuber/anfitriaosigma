@@ -1,5 +1,6 @@
 // Registra eventos de interface no log imutável com local aproximado (IP/cidade/país) e dispositivo.
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { auditActorName } from "./actor-name.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -24,11 +25,11 @@ Deno.serve(async (req) => {
 
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const [{ data: p }, { data: r }] = await Promise.all([
-      admin.from("profiles").select("full_name,nickname,email").eq("id", user.id).maybeSingle(),
+      admin.from("profiles").select("full_name,nickname").eq("id", user.id).maybeSingle(),
       admin.from("user_roles").select("role").eq("user_id", user.id).maybeSingle(),
     ]);
     const { error } = await admin.from("audit_log").insert({
-      actor_id: user.id, actor_name: p?.nickname ?? p?.full_name ?? p?.email, actor_role: r?.role,
+      actor_id: user.id, actor_name: auditActorName(p), actor_role: r?.role,
       action: String(action).slice(0, 80), entity: "ui", detail: detail ? String(detail).slice(0, 500) : null,
       location, device: device ? String(device).slice(0, 300) : null,
     });

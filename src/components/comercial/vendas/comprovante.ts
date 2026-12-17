@@ -9,8 +9,12 @@ export async function uploadComprovante(file: File, uid: string): Promise<string
   return path;
 }
 export async function openComprovante(path: string) {
-  const { data, error } = await supabase.storage.from("comprovantes").createSignedUrl(path, 300);
-  if (error || !data?.signedUrl) throw new Error(error?.message ?? "Não foi possível abrir o comprovante");
-  window.open(data.signedUrl, "_blank", "noopener");
+  // Cada abertura consulta a policy com a sessão atual; não emite um link portador.
+  const { data, error } = await supabase.storage.from("comprovantes").download(path);
+  if (error || !data) throw new Error("Não foi possível abrir o comprovante");
+  const url = URL.createObjectURL(data);
+  window.open(url, "_blank", "noopener,noreferrer");
+  // A cópia já aberta não pode ser retirada do usuário; a URL local não é pública.
+  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 export const fileLabel = (path: string) => path.split("/").pop()!.replace(/^\d+-/, "");
